@@ -1,0 +1,308 @@
+/* ============================================================
+   Cadencia — Design System tokens
+   Fuente del sistema de diseño: proyecto "Cadencia" en Claude Design.
+   Estética: editorial, esquinas rectas, verde. Newsreader (serif) +
+   Spline Sans (cuerpo) + IBM Plex Mono (etiquetas/mono).
+   ============================================================ */
+
+:root {
+  /* ---- Tipografía ---- */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Spline Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ---- Color · tinta / neutros ---- */
+  --ink: #14181a; /* casi negro — sidebar, texto principal */
+  --ink-2: #1a1e1c; /* marco de dispositivo */
+  --paper: #fbfbf9; /* fondo de superficie de app */
+  --paper-2: #f4f5f2; /* filas de encabezado / zebra */
+  --canvas: #e9eaee; /* fondo del lienzo (fuera del app) */
+
+  /* ---- Color · verde de marca ---- */
+  --green: #14795a; /* primario — botones, activos */
+  --green-deep: #1e3a2e; /* degradados oscuros */
+  --green-mint: #7fd3ac; /* acento sobre oscuro */
+  --green-sage: #7fb59f; /* acento secundario sobre oscuro */
+  --green-wash: #e6f1ec; /* fondos suaves / chips */
+  --green-line: #7fd3ac; /* borde activo del nav (sidebar) */
+
+  /* ---- Color · superficies sobre fondo oscuro (móvil / onboarding) ---- */
+  --ink-surface: #20241f; /* inputs sobre oscuro */
+  --ink-border: #33382f; /* bordes sobre oscuro */
+
+  /* ---- Color · texto ---- */
+  --text: #14181a;
+  --text-muted: #5c616e;
+  --text-soft: #6b756f;
+  --text-faint: #9aa39d; /* etiquetas mono, placeholders */
+  --text-on-dark: #b7c0ba;
+  --text-on-dark-faint: #8a938d;
+
+  /* ---- Color · bordes ---- */
+  --border: #e8e9e4;
+  --border-2: #dadbd6;
+  --border-strong: #c3c8c2;
+  --border-hair: #eeefea;
+
+  /* ---- Color · estados ---- */
+  --danger: #c7513f;
+  --danger-deep: #a33b2b;
+  --danger-wash: #fbedeb;
+  --warn: #8a6a15;
+  --warn-strong: #c77700;
+  --warn-wash: #fbf3e1;
+  --info: #2563c9; /* XP azul */
+  --info-wash: #dde9ff;
+
+  /* ---- Sombras ---- */
+  --shadow-panel: 0 40px 80px -30px rgba(20, 24, 26, 0.45);
+  --shadow-modal: 0 30px 60px -24px rgba(20, 24, 26, 0.4);
+  --shadow-toast: 0 16px 34px -16px rgba(20, 24, 26, 0.5);
+
+  /* ---- Layout ---- */
+  --sidebar-w: 236px;
+  --topbar-h: 70px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__nuxt {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Reset editorial de titulares */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* ============================================================
+   Utilidades reutilizables del sistema
+   ============================================================ */
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.serif {
+  font-family: var(--font-serif);
+}
+
+/* Etiqueta mono pequeña (los "kickers" del diseño) */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Botones — esquinas rectas, sin radios */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1;
+  border-radius: 0;
+  transition: filter 0.12s ease, background 0.12s ease;
+}
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.btn-ghost:hover {
+  background: var(--paper-2);
+}
+.btn-dark {
+  background: var(--ink);
+  color: #fff;
+}
+.btn-block {
+  width: 100%;
+}
+
+/* Chips de estado */
+.chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  text-transform: uppercase;
+}
+.chip-ok {
+  background: var(--green-wash);
+  color: var(--green);
+}
+.chip-warn {
+  background: var(--warn-wash);
+  color: var(--warn);
+}
+.chip-risk {
+  background: var(--danger-wash);
+  color: var(--danger-deep);
+}
+
+/* Tarjeta base */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0;
+}
+
+/* ============================================================
+   Onboarding — controles compartidos (footer Saltar / Continuar)
+   ============================================================ */
+.onb-cta {
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 15px 34px;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: filter 0.12s ease;
+}
+.onb-cta:hover {
+  filter: brightness(1.08);
+}
+.onb-cta--danger {
+  background: var(--danger);
+}
+.onb-cta--block {
+  width: 100%;
+  padding: 16px;
+}
+.onb-skip {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: var(--text-faint);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+.onb-cta--lg {
+  padding: 17px 44px;
+  font-size: 16px;
+}
+
+/* ---- Conmutador móvil / escritorio (compartido) ---- */
+.only-mob {
+  display: flex;
+  flex-direction: column;
+}
+.only-pc {
+  display: none;
+}
+@media (min-width: 900px) {
+  .only-mob {
+    display: none;
+  }
+  .only-pc {
+    display: block;
+  }
+}
+
+/* ---- Onboarding · escritorio: tarjeta modo enfoque (1400×820) ---- */
+.onbpc-card {
+  width: 1400px;
+  max-width: 100%;
+  height: 820px;
+  max-height: 88vh;
+  display: flex;
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+  border: 1px solid var(--border-2);
+  background: var(--paper);
+  color: var(--text);
+}
+.onbpc-card--dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.onbpc-progress {
+  display: flex;
+  gap: 6px;
+  width: 280px;
+}
+.onbpc-seg {
+  flex: 1;
+  height: 4px;
+  background: #e0e5e1;
+}
+.onbpc-card--dark .onbpc-seg {
+  background: #2a2e2c;
+}
+.onbpc-seg.on {
+  background: var(--green);
+}
+.onbpc-card--dark .onbpc-seg.on {
+  background: var(--green-sage);
+}
+.onbpc-skip {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+}
+.onbpc-card--dark .onbpc-skip {
+  color: #7a837e;
+}
+
+/* ===== Iconos · Material Symbols (variante Sharp) ===== */
+.material-symbols-sharp {
+  font-family: 'Material Symbols Sharp';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
